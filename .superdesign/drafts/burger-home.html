@@ -1,0 +1,385 @@
+<!DOCTYPE html><html lang="pt-br"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burger & Cia - Delivery Premium</title>
+    <meta name="view-transition" content="same-origin">
+    <link rel="prefetch" href="https://draft-087d0518-0c20-4d21-ad4e-a9e0fb467ad5.preview.superdesign.dev" as="document">
+    <link rel="prefetch" href="https://draft-7fcacd66-15a6-44a3-9bb5-beb76c03225b.preview.superdesign.dev" as="document">
+    <link rel="prefetch" href="https://draft-e1a532dd-8b09-4631-ab22-2fe6b812a9a8.preview.superdesign.dev" as="document">
+    <link rel="prefetch" href="https://draft-dcc9e666-e541-4ec9-b61a-76bf6ae4e79f.preview.superdesign.dev" as="document">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --primary: #D4AF37;
+            --bg-light: #F8F9FA;
+            --text-dark: #2D3436;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #E5E7EB;
+            border-radius: 10px;
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        .category-pill.active {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+        }
+
+        .glass-header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .shadow-soft {
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        @view-transition { navigation: auto; }
+        
+        header { view-transition-name: main-header; }
+        main { view-transition-name: main-content; }
+        nav.md\:hidden { view-transition-name: mobile-nav; }
+
+        ::view-transition-old(main-content) {
+            animation: 0.25s ease-out both fade-out;
+        }
+        ::view-transition-new(main-content) {
+            animation: 0.25s ease-in 0.1s both fade-in;
+        }
+
+        @keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+        @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+    <div class="min-h-screen flex flex-col" data-sd-id="1">
+        <!-- Navigation Header -->
+        <header class="fixed top-0 left-0 right-0 z-50 glass-header h-20" data-sd-id="2">
+            <div class="max-w-7xl mx-auto h-full px-6 flex items-center justify-between" data-sd-id="3">
+                <div class="flex items-center gap-2" data-sd-id="4">
+                    <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center overflow-hidden border border-gray-100" data-sd-id="5">
+                        <img src="https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/uploads/1c27cdee-8667-4384-ae03-b5304a2d634c/1798051646299-089e1464/image.png" alt="Burger & Cia" class="w-full h-full object-cover">
+                    </div>
+                    <span class="text-2xl font-bold tracking-tight text-gray-900" data-sd-id="6">Burger<span class="text-[#D4AF37]" data-sd-id="7"> & Cia</span></span>
+                </div>
+
+                <nav class="hidden md:flex items-center gap-10" data-sd-id="8">
+                    <a href="#" id="nav-home" class="text-sm font-semibold text-[#D4AF37] uppercase tracking-wider" data-sd-id="9">Home</a>
+                    <a href="#" id="nav-menu" class="text-sm font-semibold text-gray-500 hover:text-[#D4AF37] transition-colors uppercase tracking-wider" data-sd-id="10">Cardápio</a>
+                    <a href="https://draft-7fcacd66-15a6-44a3-9bb5-beb76c03225b.preview.superdesign.dev" id="nav-order" class="text-sm font-semibold text-gray-500 hover:text-[#D4AF37] transition-colors uppercase tracking-wider" data-sd-id="11">Meu Pedido</a>
+                </nav>
+
+                <div class="flex items-center gap-6" data-sd-id="12">
+                    <div class="relative hidden lg:block" data-sd-id="13">
+                        <input type="text" placeholder="Buscar no cardápio..." class="w-64 pl-10 pr-4 py-2.5 bg-gray-100/80 border-none rounded-full text-sm focus:ring-2 focus:ring-[#D4AF37] transition-all" data-sd-id="14">
+                        <iconify-icon icon="lucide:search" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></iconify-icon>
+                    </div>
+                    <a href="https://draft-7fcacd66-15a6-44a3-9bb5-beb76c03225b.preview.superdesign.dev" id="btn-cart" class="relative p-2.5 bg-gray-900 text-white rounded-xl hover:bg-[#D4AF37] transition-all group" data-sd-id="15">
+                        <iconify-icon icon="lucide:shopping-bag" class="text-xl"></iconify-icon>
+                        <span class="absolute -top-1.5 -right-1.5 bg-[#D4AF37] text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white" data-sd-id="16">3</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <main class="mt-20 flex-1" data-sd-id="17">
+            <!-- Hero Section -->
+            <section class="max-w-7xl mx-auto px-6 pt-12 pb-8" data-sd-id="18">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6" data-sd-id="19">
+                    <div data-sd-id="20">
+                        <h1 class="text-4xl md:text-5xl font-bold text-gray-900 leading-tight mb-4" data-sd-id="21">
+                            Hambúrgueres artesanais <br>
+                            <span class="text-[#D4AF37]" data-sd-id="22">e porções gourmet.</span>
+                        </h1>
+                        <p class="text-gray-500 text-lg max-w-md" data-sd-id="23">Os melhores ingredientes premium selecionados e preparados com maestria para sua mesa.</p>
+                    </div>
+                    <div class="flex gap-3" data-sd-id="24">
+                        <div class="flex items-center gap-3 bg-white p-4 rounded-2xl shadow-soft" data-sd-id="25">
+                            <div class="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center text-green-600" data-sd-id="26">
+                                <iconify-icon icon="lucide:clock" class="text-2xl"></iconify-icon>
+                            </div>
+                            <div data-sd-id="27">
+                                <p class="text-xs text-gray-400 uppercase font-bold" data-sd-id="28">Entrega em</p>
+                                <p class="font-bold" data-sd-id="29">25 - 35 min</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 bg-white p-4 rounded-2xl shadow-soft" data-sd-id="30">
+                            <div class="w-12 h-12 bg-amber-50 rounded-xl flex items-center justify-center text-[#D4AF37]" data-sd-id="31">
+                                <iconify-icon icon="lucide:star" class="text-2xl"></iconify-icon>
+                            </div>
+                            <div data-sd-id="32">
+                                <p class="text-xs text-gray-400 uppercase font-bold" data-sd-id="33">Avaliação</p>
+                                <p class="font-bold" data-sd-id="34">4.9 (2k+)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Category Section -->
+            <section class="sticky top-20 z-40 bg-white/50 backdrop-blur-md py-6 border-y border-gray-100" data-sd-id="35">
+                <div class="max-w-7xl mx-auto px-6" data-sd-id="36">
+                    <div class="flex items-center gap-3 overflow-x-auto pb-2 custom-scrollbar no-scrollbar" data-sd-id="37">
+                        <button class="category-pill active whitespace-nowrap px-6 py-2.5 rounded-full text-sm font-semibold transition-all" data-sd-id="38">🔥 Mais Pedidos</button>
+                        <button class="category-pill bg-white text-gray-600 border border-gray-200 whitespace-nowrap px-6 py-2.5 rounded-full text-sm font-semibold hover:border-[#D4AF37] transition-all" data-sd-id="39">Hambúrgueres</button>
+                        <button class="category-pill bg-white text-gray-600 border border-gray-200 whitespace-nowrap px-6 py-2.5 rounded-full text-sm font-semibold hover:border-[#D4AF37] transition-all" data-sd-id="40">Porções</button>
+                        <button class="category-pill bg-white text-gray-600 border border-gray-200 whitespace-nowrap px-6 py-2.5 rounded-full text-sm font-semibold hover:border-[#D4AF37] transition-all" data-sd-id="41">Meias Porções</button>
+                        <button class="category-pill bg-white text-gray-600 border border-gray-200 whitespace-nowrap px-6 py-2.5 rounded-full text-sm font-semibold hover:border-[#D4AF37] transition-all" data-sd-id="42">Hot Dogs</button>
+                        <button class="category-pill bg-white text-gray-600 border border-gray-200 whitespace-nowrap px-6 py-2.5 rounded-full text-sm font-semibold hover:border-[#D4AF37] transition-all" data-sd-id="43">Sucos Naturais</button>
+                        <button class="category-pill bg-white text-gray-600 border border-gray-200 whitespace-nowrap px-6 py-2.5 rounded-full text-sm font-semibold hover:border-[#D4AF37] transition-all" data-sd-id="44">Refrigerantes</button>
+                        <button class="category-pill bg-white text-gray-600 border border-gray-200 whitespace-nowrap px-6 py-2.5 rounded-full text-sm font-semibold hover:border-[#D4AF37] transition-all" data-sd-id="45">Cervejas</button>
+                        <button class="category-pill bg-white text-gray-600 border border-gray-200 whitespace-nowrap px-6 py-2.5 rounded-full text-sm font-semibold hover:border-[#D4AF37] transition-all" data-sd-id="46">Sobremesas</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Menu Grid -->
+            <section class="max-w-7xl mx-auto px-6 py-12" data-sd-id="47">
+                <div class="flex items-center justify-between mb-8" data-sd-id="48">
+                    <h2 class="text-2xl font-bold text-gray-900" data-sd-id="49">Os Favoritos da Galera</h2>
+                    <span class="text-[#D4AF37] text-sm font-bold flex items-center gap-1 cursor-pointer hover:underline" data-sd-id="50">Ver todos <iconify-icon icon="lucide:chevron-right"></iconify-icon></span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" data-sd-id="51">
+                    <!-- Product Card 1 -->
+                    <a href="https://draft-087d0518-0c20-4d21-ad4e-a9e0fb467ad5.preview.superdesign.dev" id="link-monster-double" class="product-card block group bg-white rounded-[2rem] p-4 shadow-soft transition-all duration-300 hover:shadow-xl" data-sd-id="52">
+                        <div class="relative overflow-hidden rounded-[1.5rem] bg-gray-50 mb-4" data-sd-id="53">
+                            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&amp;w=600&amp;auto=format&amp;fit=crop" alt="Signature Burger" class="product-img w-full h-48 object-cover transition-transform duration-500" data-sd-id="54">
+                            <div class="absolute top-3 right-3" data-sd-id="55">
+                                <button class="w-8 h-8 bg-white/90 backdrop-blur rounded-full flex items-center justify-center text-gray-400 hover:text-red-500 transition-colors shadow-sm" data-sd-id="56">
+                                    <iconify-icon icon="lucide:heart"></iconify-icon>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="px-2" data-sd-id="57">
+                            <div class="flex justify-between items-start mb-1" data-sd-id="58">
+                                <h3 class="font-bold text-lg text-gray-900" data-sd-id="59">Monster Double</h3>
+                                <span class="text-[10px] bg-amber-50 text-[#D4AF37] font-bold px-2 py-0.5 rounded uppercase" data-sd-id="60">Bestseller</span>
+                            </div>
+                            <p class="text-gray-400 text-xs mb-3 line-clamp-2 leading-relaxed" data-sd-id="61">Dois blends 180g, queijo cheddar duplo, bacon crocante e molho secreto Snap.</p>
+                            <div class="flex items-center justify-between mt-auto pt-2" data-sd-id="62">
+                                <div data-sd-id="63">
+                                    <span class="text-[10px] text-gray-400 font-bold uppercase block" data-sd-id="64">Preço</span>
+                                    <span class="text-xl font-bold text-[#D4AF37]" data-sd-id="65">R$ 42,90</span>
+                                </div>
+                                <button class="bg-gray-900 text-white p-3 rounded-2xl hover:bg-[#D4AF37] transition-all shadow-lg active:scale-95" data-sd-id="66">
+                                    <iconify-icon icon="lucide:plus" class="text-xl"></iconify-icon>
+                                </button>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Product Card 2 -->
+                    <div class="product-card group bg-white rounded-[2rem] p-4 shadow-soft transition-all duration-300 hover:shadow-xl" data-sd-id="67">
+                        <div class="relative overflow-hidden rounded-[1.5rem] bg-gray-50 mb-4" data-sd-id="68">
+                            <img src="https://images.unsplash.com/photo-1576107232684-1279f390859f?q=80&amp;w=600&amp;auto=format&amp;fit=crop" alt="Truffle Burger" class="product-img w-full h-48 object-cover transition-transform duration-500" data-sd-id="69">
+                            <div class="absolute top-3 right-3" data-sd-id="70">
+                                <button class="w-8 h-8 bg-white/90 backdrop-blur rounded-full flex items-center justify-center text-gray-400 hover:text-red-500 transition-colors shadow-sm" data-sd-id="71">
+                                    <iconify-icon icon="lucide:heart"></iconify-icon>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="px-2" data-sd-id="72">
+                            <div class="flex justify-between items-start mb-1" data-sd-id="73">
+                                <h3 class="font-bold text-lg text-gray-900" data-sd-id="74">Truffle Gourmet</h3>
+                                <span class="text-[10px] bg-amber-50 text-amber-600 font-bold px-2 py-0.5 rounded uppercase" data-sd-id="75">Premium</span>
+                            </div>
+                            <p class="text-gray-400 text-xs mb-3 line-clamp-2 leading-relaxed" data-sd-id="76">Blend 180g, maionese trufada, cogumelos salteados e queijo brie derretido.</p>
+                            <div class="flex items-center justify-between mt-auto pt-2" data-sd-id="77">
+                                <div data-sd-id="78">
+                                    <span class="text-[10px] text-gray-400 font-bold uppercase block" data-sd-id="79">Preço</span>
+                                    <span class="text-xl font-bold text-[#D4AF37]" data-sd-id="80">R$ 48,00</span>
+                                </div>
+                                <button class="bg-gray-900 text-white p-3 rounded-2xl hover:bg-[#D4AF37] transition-all shadow-lg active:scale-95" data-sd-id="81">
+                                    <iconify-icon icon="lucide:plus" class="text-xl"></iconify-icon>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 3 -->
+                    <div class="product-card group bg-white rounded-[2rem] p-4 shadow-soft transition-all duration-300 hover:shadow-xl" data-sd-id="82">
+                        <div class="relative overflow-hidden rounded-[1.5rem] bg-gray-50 mb-4" data-sd-id="83">
+                            <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?q=80&amp;w=600&amp;auto=format&amp;fit=crop" alt="Classic Fries" class="product-img w-full h-48 object-cover transition-transform duration-500" data-sd-id="84">
+                            <div class="absolute top-3 right-3" data-sd-id="85">
+                                <button class="w-8 h-8 bg-white/90 backdrop-blur rounded-full flex items-center justify-center text-gray-400 hover:text-red-500 transition-colors shadow-sm" data-sd-id="86">
+                                    <iconify-icon icon="lucide:heart"></iconify-icon>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="px-2" data-sd-id="87">
+                            <div class="flex justify-between items-start mb-1" data-sd-id="88">
+                                <h3 class="font-bold text-lg text-gray-900" data-sd-id="89">Batata Rustica</h3>
+                            </div>
+                            <p class="text-gray-400 text-xs mb-3 line-clamp-2 leading-relaxed" data-sd-id="90">Cortes especiais com alecrim, alho confitado e páprica defumada. Acompanha aioli.</p>
+                            <div class="flex items-center justify-between mt-auto pt-2" data-sd-id="91">
+                                <div data-sd-id="92">
+                                    <span class="text-[10px] text-gray-400 font-bold uppercase block" data-sd-id="93">Preço</span>
+                                    <span class="text-xl font-bold text-[#D4AF37]" data-sd-id="94">R$ 24,90</span>
+                                </div>
+                                <button class="bg-gray-900 text-white p-3 rounded-2xl hover:bg-[#D4AF37] transition-all shadow-lg active:scale-95" data-sd-id="95">
+                                    <iconify-icon icon="lucide:plus" class="text-xl"></iconify-icon>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 4 -->
+                    <div class="product-card group bg-white rounded-[2rem] p-4 shadow-soft transition-all duration-300 hover:shadow-xl" data-sd-id="96">
+                        <div class="relative overflow-hidden rounded-[1.5rem] bg-gray-50 mb-4" data-sd-id="97">
+                            <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?q=80&amp;w=600&amp;auto=format&amp;fit=crop" alt="Milkshake" class="product-img w-full h-48 object-cover transition-transform duration-500" data-sd-id="98">
+                            <div class="absolute top-3 right-3" data-sd-id="99">
+                                <button class="w-8 h-8 bg-white/90 backdrop-blur rounded-full flex items-center justify-center text-gray-400 hover:text-red-500 transition-colors shadow-sm" data-sd-id="100">
+                                    <iconify-icon icon="lucide:heart"></iconify-icon>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="px-2" data-sd-id="101">
+                            <div class="flex justify-between items-start mb-1" data-sd-id="102">
+                                <h3 class="font-bold text-lg text-gray-900" data-sd-id="103">Shake Nutella</h3>
+                            </div>
+                            <p class="text-gray-400 text-xs mb-3 line-clamp-2 leading-relaxed" data-sd-id="104">Sorvete de baunilha premium batido com pura Nutella e raspas de avelã.</p>
+                            <div class="flex items-center justify-between mt-auto pt-2" data-sd-id="105">
+                                <div data-sd-id="106">
+                                    <span class="text-[10px] text-gray-400 font-bold uppercase block" data-sd-id="107">Preço</span>
+                                    <span class="text-xl font-bold text-[#D4AF37]" data-sd-id="108">R$ 29,00</span>
+                                </div>
+                                <button class="bg-gray-900 text-white p-3 rounded-2xl hover:bg-[#D4AF37] transition-all shadow-lg active:scale-95" data-sd-id="109">
+                                    <iconify-icon icon="lucide:plus" class="text-xl"></iconify-icon>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Newsletter/App Section -->
+            <section class="max-w-7xl mx-auto px-6 py-16" data-sd-id="110">
+                <div class="bg-gray-900 rounded-[3rem] p-12 relative overflow-hidden" data-sd-id="111">
+                    <div class="relative z-10 grid md:grid-cols-2 items-center gap-12" data-sd-id="112">
+                        <div data-sd-id="113">
+                            <span class="text-[#D4AF37] font-bold tracking-widest text-sm uppercase" data-sd-id="114">Oferta Exclusiva</span>
+                            <h2 class="text-4xl font-bold text-white mt-4 mb-6 leading-tight" data-sd-id="115">Ganhe R$ 20,00 na <br> sua primeira compra!</h2>
+                            <p class="text-gray-400 mb-8" data-sd-id="116">Use o cupom <span class="text-white font-mono bg-white/10 px-3 py-1 rounded" data-sd-id="117">WELCOME20</span> no checkout e aproveite.</p>
+                            <div class="flex flex-wrap gap-4" data-sd-id="118">
+                                <button class="bg-[#D4AF37] text-white px-8 py-4 rounded-2xl font-bold hover:bg-white hover:text-gray-900 transition-all" data-sd-id="119">Baixar App</button>
+                                <button class="bg-white/10 text-white px-8 py-4 rounded-2xl font-bold hover:bg-white/20 transition-all backdrop-blur" data-sd-id="120">Ver Regras</button>
+                            </div>
+                        </div>
+                        <div class="hidden md:flex justify-end" data-sd-id="121">
+                            <div class="w-64 h-64 bg-gradient-to-tr from-[#D4AF37] to-amber-200 rounded-full blur-[80px] absolute -right-20 -top-20 opacity-30" data-sd-id="122"></div>
+                            <iconify-icon icon="lucide:smartphone" class="text-[280px] text-white/5 absolute -bottom-20 right-20 rotate-12"></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-white border-t border-gray-100 py-12" data-sd-id="123">
+            <div class="max-w-7xl mx-auto px-6" data-sd-id="124">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-12" data-sd-id="125">
+                    <div class="col-span-1" data-sd-id="126">
+                        <div class="flex items-center gap-2 mb-6" data-sd-id="127">
+                            <div class="w-8 h-8 bg-[#D4AF37] rounded-lg flex items-center justify-center text-white" data-sd-id="128">
+                                <iconify-icon icon="lucide:zap"></iconify-icon>
+                            </div>
+                            <span class="text-xl font-bold tracking-tight text-gray-900" data-sd-id="129">Burger & Cia</span>
+                        </div>
+                        <p class="text-gray-500 text-sm leading-relaxed mb-6" data-sd-id="130">
+                            Excelência em hambúrgueres artesanais e petiscos gourmet, servindo experiências únicas em cada pedido.
+                        </p>
+                        <div class="flex gap-4" data-sd-id="131">
+                            <a href="#" class="w-10 h-10 bg-gray-50 rounded-full flex items-center justify-center text-gray-400 hover:text-[#D4AF37] transition-colors" data-sd-id="132"><iconify-icon icon="lucide:instagram"></iconify-icon></a>
+                            <a href="#" class="w-10 h-10 bg-gray-50 rounded-full flex items-center justify-center text-gray-400 hover:text-[#D4AF37] transition-colors" data-sd-id="133"><iconify-icon icon="lucide:facebook"></iconify-icon></a>
+                            <a href="#" class="w-10 h-10 bg-gray-50 rounded-full flex items-center justify-center text-gray-400 hover:text-[#D4AF37] transition-colors" data-sd-id="134"><iconify-icon icon="lucide:twitter"></iconify-icon></a>
+                        </div>
+                    </div>
+                    <div data-sd-id="135">
+                        <h4 class="font-bold mb-6" data-sd-id="136">Explorar</h4>
+                        <ul class="space-y-4 text-sm text-gray-500" data-sd-id="137">
+                            <li data-sd-id="138"><a href="#" class="hover:text-[#D4AF37]" data-sd-id="139">Cardápio Completo</a></li>
+                            <li data-sd-id="140"><a href="#" class="hover:text-[#D4AF37]" data-sd-id="141">Novidades</a></li>
+                            <li data-sd-id="142"><a href="#" class="hover:text-[#D4AF37]" data-sd-id="143">Ofertas da Semana</a></li>
+                            <li data-sd-id="144"><a href="#" class="hover:text-[#D4AF37]" data-sd-id="145">Lojas Próximas</a></li>
+                        </ul>
+                    </div>
+                    <div data-sd-id="146">
+                        <h4 class="font-bold mb-6" data-sd-id="147">Suporte</h4>
+                        <ul class="space-y-4 text-sm text-gray-500" data-sd-id="148">
+                            <li data-sd-id="149"><a href="#" class="hover:text-[#D4AF37]" data-sd-id="150">Centro de Ajuda</a></li>
+                            <li data-sd-id="151"><a href="#" class="hover:text-[#D4AF37]" data-sd-id="152">Status do Pedido</a></li>
+                            <li data-sd-id="153"><a href="#" class="hover:text-[#D4AF37]" data-sd-id="154">Políticas de Entrega</a></li>
+                            <li data-sd-id="155"><a href="#" class="hover:text-[#D4AF37]" data-sd-id="156">Contato</a></li>
+                        </ul>
+                    </div>
+                    <div data-sd-id="157">
+                        <h4 class="font-bold mb-6" data-sd-id="158">Contato Fast</h4>
+                        <div class="space-y-4 text-sm" data-sd-id="159">
+                            <div class="flex items-start gap-3" data-sd-id="160">
+                                <iconify-icon icon="lucide:map-pin" class="text-[#D4AF37] text-lg"></iconify-icon>
+                                <p class="text-gray-500" data-sd-id="161">Av. Paulista, 1000<br>São Paulo, SP</p>
+                            </div>
+                            <div class="flex items-start gap-3" data-sd-id="162">
+                                <iconify-icon icon="lucide:phone" class="text-[#D4AF37] text-lg"></iconify-icon>
+                                <p class="text-gray-500" data-sd-id="163">0800 777 0000</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="border-t border-gray-100 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-400 font-medium" data-sd-id="164">
+                    <p data-sd-id="165">© 2024 Burger & Cia. Todos os direitos reservados.</p>
+                    <div class="flex gap-6" data-sd-id="166">
+                        <a href="#" data-sd-id="167">Privacidade</a>
+                        <a href="#" data-sd-id="168">Termos de Uso</a>
+                        <a href="#" data-sd-id="169">Cookies</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Mobile Navigation Bar (Visible only on Mobile) -->
+        <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 px-6 py-3 z-50 flex justify-between items-center" data-sd-id="170">
+            <a href="#" class="flex flex-col items-center gap-1 text-[#D4AF37]" data-sd-id="171">
+                <iconify-icon icon="lucide:home" class="text-xl"></iconify-icon>
+                <span class="text-[10px] font-bold uppercase" data-sd-id="172">Início</span>
+            </a>
+            <a href="#" class="flex flex-col items-center gap-1 text-gray-400" data-sd-id="173">
+                <iconify-icon icon="lucide:search" class="text-xl"></iconify-icon>
+                <span class="text-[10px] font-bold uppercase" data-sd-id="174">Busca</span>
+            </a>
+            <div class="-mt-8" data-sd-id="175">
+                <a href="https://draft-7fcacd66-15a6-44a3-9bb5-beb76c03225b.preview.superdesign.dev" class="w-14 h-14 bg-[#D4AF37] rounded-full flex items-center justify-center text-white shadow-lg border-4 border-white active:scale-90 transition-all" data-sd-id="176">
+                    <iconify-icon icon="lucide:shopping-bag" class="text-2xl"></iconify-icon>
+                </a>
+            </div>
+            <a href="#" class="flex flex-col items-center gap-1 text-gray-400" data-sd-id="177">
+                <iconify-icon icon="lucide:heart" class="text-xl"></iconify-icon>
+                <span class="text-[10px] font-bold uppercase" data-sd-id="178">Favoritos</span>
+            </a>
+            <a href="#" class="flex flex-col items-center gap-1 text-gray-400" data-sd-id="179">
+                <iconify-icon icon="lucide:user" class="text-xl"></iconify-icon>
+                <span class="text-[10px] font-bold uppercase" data-sd-id="180">Perfil</span>
+            </a>
+        </nav>
+    </div>
+
+</body></html>
