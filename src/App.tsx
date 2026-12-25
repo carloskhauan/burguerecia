@@ -229,10 +229,22 @@ function App() {
   }
 
   const logout = async () => {
-    await supabase.auth.signOut()
+    const protectedRoutes = ['#admin', '#orders', '#rewards', '#cart']
+    setAuthLoading(false)
+    try {
+      await supabase.auth.signOut()
+    } catch {
+      // Clear the local view even if Supabase cannot reach the network.
+    }
     setIsAdmin(false)
     setUserEmail('')
-    if (window.location.hash === '#admin') window.location.hash = ''
+    if (protectedRoutes.includes(window.location.hash)) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search)
+      setAdminRoute(false)
+      setOrdersRoute(false)
+      setRewardsRoute(false)
+      setCartRoute(false)
+    }
   }
 
   const claimInitialAdmin = async () => {
