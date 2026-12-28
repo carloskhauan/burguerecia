@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Dispatch, FormEvent, SetStateAction } from 'react'
 import { supabase } from './lib/supabase'
 import './App.css'
@@ -99,6 +99,7 @@ function App() {
   const [rewardsRoute, setRewardsRoute] = useState(window.location.hash === '#rewards')
   const [ordersRoute, setOrdersRoute] = useState(window.location.hash === '#orders')
   const [authLoading, setAuthLoading] = useState(true)
+  const loggingOutRef = useRef(false)
   const [points, setPoints] = useState(0)
   const [rewards, setRewards] = useState<Reward[]>([])
   const [cart, setCart] = useState<CartLine[]>(() => {
@@ -138,7 +139,9 @@ function App() {
   }
 
   const refreshProfile = async () => {
+    if (loggingOutRef.current) return
     const { data: { user }, error: sessionError } = await supabase.auth.getUser()
+    if (loggingOutRef.current) return
     setUserEmail(user?.email ?? '')
     if (sessionError || !user) {
       setIsAdmin(false)
@@ -156,8 +159,16 @@ function App() {
     void refreshItems()
     void refreshRewards()
     void refreshProfile()
-    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUserEmail(session?.user.email ?? '')
+    const { data } = supabase.auth.onAuthStateChange((event, session) => {
+      if (loggingOutRef.current) return
+      if (event === 'SIGNED_OUT' || !session) {
+        setUserEmail('')
+        setIsAdmin(false)
+        setPoints(0)
+        setAuthLoading(false)
+        return
+      }
+      setUserEmail(session.user.email ?? '')
       void refreshProfile()
     })
     const handleHashChange = () => {
@@ -230,7 +241,13 @@ function App() {
 
   const logout = async () => {
     const protectedRoutes = ['#admin', '#orders', '#rewards', '#cart']
+    loggingOutRef.current = true
+    setAuthOpen(false)
+    setAuthMessage('')
     setAuthLoading(false)
+    setIsAdmin(false)
+    setUserEmail('')
+    setPoints(0)
     try {
       await supabase.auth.signOut()
     } catch {
@@ -238,6 +255,7 @@ function App() {
     }
     setIsAdmin(false)
     setUserEmail('')
+    setPoints(0)
     if (protectedRoutes.includes(window.location.hash)) {
       window.history.replaceState(null, '', window.location.pathname + window.location.search)
       setAdminRoute(false)
@@ -245,6 +263,9 @@ function App() {
       setRewardsRoute(false)
       setCartRoute(false)
     }
+    window.setTimeout(() => {
+      loggingOutRef.current = false
+    }, 300)
   }
 
   const claimInitialAdmin = async () => {
