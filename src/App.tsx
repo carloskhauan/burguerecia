@@ -273,16 +273,6 @@ function App() {
     }, 300)
   }
 
-  const claimInitialAdmin = async () => {
-    const { error } = await supabase.rpc('claim_initial_admin')
-    if (error) setAuthMessage(error.message)
-    else {
-      await refreshProfile()
-      setAuthMessage('Conta configurada como administrador inicial.')
-      window.location.hash = 'admin'
-    }
-  }
-
   if (authLoading) {
     return <main className="admin-access-page"><p>Carregando conta...</p></main>
   }
@@ -379,7 +369,6 @@ function App() {
               <div className="account-actions">
                 <button className="points-button" onClick={() => { window.location.hash = 'rewards' }}>{points} pts</button>
                 {isAdmin && <button className="admin-button" onClick={openAdmin}>Painel administrativo</button>}
-                {!isAdmin && <button className="admin-button" onClick={claimInitialAdmin}>Inicial do administrador</button>}
                 <button className="auth-button" onClick={logout}>Sair</button>
               </div>
             ) : (
@@ -433,7 +422,6 @@ function App() {
           <button className="primary-button" type="submit">{authMode === 'login' ? 'Entrar' : 'Criar conta'}</button>
         </form>
         {authMessage && <p className="auth-message">{authMessage}</p>}
-        {userEmail && !isAdmin && <button className="claim-button" onClick={claimInitialAdmin}>Tornar esta conta administrador inicial</button>}
         <button className="switch-auth" onClick={() => setAuthMode(authMode === 'login' ? 'signup' : 'login')}>{authMode === 'login' ? 'Não tem conta? Cadastre-se' : 'Já tem conta? Entrar'}</button>
       </div></div>}
 
