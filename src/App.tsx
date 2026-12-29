@@ -98,9 +98,11 @@ function App() {
   const [cartRoute, setCartRoute] = useState(window.location.hash === '#cart')
   const [rewardsRoute, setRewardsRoute] = useState(window.location.hash === '#rewards')
   const [ordersRoute, setOrdersRoute] = useState(window.location.hash === '#orders')
+  const [profileRoute, setProfileRoute] = useState(window.location.hash === '#profile')
   const [authLoading, setAuthLoading] = useState(true)
   const loggingOutRef = useRef(false)
   const [points, setPoints] = useState(0)
+  const [profileName, setProfileName] = useState('')
   const [rewards, setRewards] = useState<Reward[]>([])
   const [cart, setCart] = useState<CartLine[]>(() => {
     try {
@@ -148,7 +150,8 @@ function App() {
       setAuthLoading(false)
       return
     }
-    const { data: profile } = await supabase.from('profiles').select('role, points').eq('id', user.id).maybeSingle()
+    const { data: profile } = await supabase.from('profiles').select('name, role, points').eq('id', user.id).maybeSingle()
+    setProfileName(profile?.name || '')
     setPoints(Number(profile?.points ?? 0))
     const { data: adminResult, error: adminError } = await supabase.rpc('is_admin')
     setIsAdmin(!adminError && adminResult === true)
@@ -176,6 +179,7 @@ function App() {
       setCartRoute(window.location.hash === '#cart')
       setRewardsRoute(window.location.hash === '#rewards')
       setOrdersRoute(window.location.hash === '#orders')
+      setProfileRoute(window.location.hash === '#profile')
     }
     window.addEventListener('hashchange', handleHashChange)
     return () => {
@@ -262,6 +266,7 @@ function App() {
       setOrdersRoute(false)
       setRewardsRoute(false)
       setCartRoute(false)
+      setProfileRoute(false)
     }
     window.setTimeout(() => {
       loggingOutRef.current = false
@@ -339,6 +344,21 @@ function App() {
     return <RewardsPage points={points} rewards={rewards} onClose={() => { window.location.hash = '' }} onRedeemed={async () => { await refreshProfile(); await refreshRewards() }} />
   }
 
+  if (profileRoute) {
+    return (
+      <ProfilePage
+        name={profileName}
+        email={userEmail}
+        points={points}
+        isAdmin={isAdmin}
+        onLogin={() => { window.location.hash = ''; setAuthOpen(true); setAuthMode('login') }}
+        onSignup={() => { window.location.hash = ''; setAuthOpen(true); setAuthMode('signup') }}
+        onLogout={logout}
+        onClose={() => { window.location.hash = '' }}
+      />
+    )
+  }
+
   return (
     <div className="app-shell">
       <header className="topbar">
@@ -351,6 +371,7 @@ function App() {
             <a className="active" href="#">Home</a>
             <a href="#menu">Cardápio</a>
             {isAdmin && <a href="#orders">Pedidos</a>}
+            <a href="#profile">Perfil</a>
           </nav>
           <div className="header-actions">
             <label className="search"><SearchIcon /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Buscar no cardápio..." aria-label="Buscar no cardápio" /></label>
@@ -400,7 +421,7 @@ function App() {
         {isAdmin && <a href="#orders">▤<span>Pedidos</span></a>}
         {isAdmin
           ? <a href="#admin">⚙<span>Painel</span></a>
-          : <a href="#">◉<span>Perfil</span></a>}
+          : <a href="#profile">◉<span>Perfil</span></a>}
       </nav>
 
       {authOpen && <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setAuthOpen(false) }}><div className="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
@@ -477,6 +498,66 @@ function OrdersPage({ orders, setOrders, onClose }: { orders: StoreOrder[]; setO
           </article>
         ))}
         {visibleOrders.length === 0 && <p className="orders-empty">Nenhum pedido nesta situação.</p>}
+      </section>
+    </main>
+  )
+}
+
+function ProfilePage({
+  name,
+  email,
+  points,
+  isAdmin,
+  onLogin,
+  onSignup,
+  onLogout,
+  onClose,
+}: {
+  name: string
+  email: string
+  points: number
+  isAdmin: boolean
+  onLogin: () => void
+  onSignup: () => void
+  onLogout: () => Promise<void>
+  onClose: () => void
+}) {
+  const initials = name
+    ? name.split(' ').filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toUpperCase()
+    : email.slice(0, 2).toUpperCase()
+
+  return (
+    <main className="profile-page">
+      <div className="profile-header">
+        <button type="button" onClick={onClose}>← Voltar</button>
+      </div>
+      <section className="profile-card">
+        {email ? (
+          <>
+            <div className="profile-avatar" aria-hidden="true">{initials || 'U'}</div>
+            <h1>{name || 'Minha conta'}</h1>
+            <p className="profile-email">{email}</p>
+            <div className="profile-stats">
+              <div><span>Saldo</span><strong>{points} pontos</strong></div>
+              <div><span>Conta</span><strong>{isAdmin ? 'Administrador' : 'Cliente'}</strong></div>
+            </div>
+            <div className="profile-actions">
+              <button type="button" onClick={() => { window.location.hash = 'rewards' }}>Ver recompensas</button>
+              {isAdmin && <button type="button" onClick={() => { window.location.hash = 'admin' }}>Painel administrativo</button>}
+              <button type="button" className="profile-logout" onClick={() => void onLogout()}>Sair da conta</button>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="profile-avatar" aria-hidden="true">U</div>
+            <h1>Meu perfil</h1>
+            <p className="profile-email">Entre ou cadastre-se para ver seus dados e pontos.</p>
+            <div className="profile-actions">
+              <button type="button" onClick={onLogin}>Entrar</button>
+              <button type="button" onClick={onSignup}>Cadastrar</button>
+            </div>
+          </>
+        )}
       </section>
     </main>
   )

@@ -185,6 +185,19 @@ footer { background: white; border-top: 1px solid #eee; }
 .pix-code-label textarea { height: 78px; resize: none; border: 1px solid #ddd; border-radius: 12px; padding: 10px; font: inherit; font-size: 11px; }
 .copy-pix { width: 100%; border: 0; border-radius: 12px; background: #32bcad; color: white; margin-top: 12px; padding: 13px; cursor: pointer; font-weight: 800; }
 .pix-demo-note { color: #999 !important; font-size: 12px; margin: 14px 0 0; }
+.profile-page { min-height: 100dvh; background: #f4f5f7; padding: 28px 20px 90px; }
+.profile-header { max-width: 620px; margin: 0 auto 16px; }
+.profile-header button { border: 0; background: transparent; color: #555; padding: 8px 0; cursor: pointer; font-weight: 800; }
+.profile-card { max-width: 620px; margin: 0 auto; background: white; border-radius: 24px; padding: 32px 24px; text-align: center; box-shadow: 0 12px 40px rgba(35,35,35,.07); }
+.profile-avatar { display: grid; place-items: center; width: 84px; height: 84px; margin: 0 auto 16px; border-radius: 50%; background: #25282a; color: #d4af37; font-size: 26px; font-weight: 900; }
+.profile-card h1 { margin: 0 0 6px; font-size: 30px; }
+.profile-email { color: #777; overflow-wrap: anywhere; }
+.profile-stats { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin: 24px 0; }
+.profile-stats div { display: grid; gap: 4px; background: #f8f9fa; border-radius: 14px; padding: 14px 8px; }
+.profile-stats span { color: #888; font-size: 12px; }
+.profile-actions { display: grid; gap: 10px; }
+.profile-actions button { border: 1px solid #ddd; border-radius: 12px; background: white; padding: 12px; cursor: pointer; font-weight: 800; }
+.profile-actions .profile-logout { border-color: #fecaca; color: #b91c1c; }
 .points-button { border: 1px solid #d4af37; border-radius: 999px; background: #fff8df; color: #927009; padding: 9px 12px; cursor: pointer; font-weight: 800; white-space: nowrap; }
 .rewards-page { min-height: 100vh; background: #f8f9fa; padding: 48px 24px 80px; }
 .rewards-header { max-width: 1120px; margin: 0 auto 24px; display: flex; align-items: end; justify-content: space-between; }
@@ -344,6 +357,10 @@ footer { background: white; border-top: 1px solid #eee; }
   .orders-filter button { flex: 0 0 auto; }
   .footer-inner { gap: 24px; }
   .mobile-nav a { min-width: 0; flex: 1 1 0; }
+  .profile-page { padding: 18px 12px 88px; }
+  .profile-card { border-radius: 20px; padding: 26px 16px; }
+  .profile-card h1 { font-size: 26px; }
+  .profile-avatar { width: 76px; height: 76px; }
 }
 
 @media (max-width: 430px) {
