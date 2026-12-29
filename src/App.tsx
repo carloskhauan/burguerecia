@@ -419,9 +419,8 @@ function App() {
         <a href="#">⌂<span>Início</span></a>
         <a href="#menu">≡<span>Cardápio</span></a>
         {isAdmin && <a href="#orders">▤<span>Pedidos</span></a>}
-        {isAdmin
-          ? <a href="#admin">⚙<span>Painel</span></a>
-          : <a href="#profile">◉<span>Perfil</span></a>}
+        {isAdmin ? <a href="#admin">⚙<span>Painel</span></a> : <a href="#profile">◉<span>Perfil</span></a>}
+        {isAdmin && <a href="#profile">◉<span>Perfil</span></a>}
       </nav>
 
       {authOpen && <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setAuthOpen(false) }}><div className="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
