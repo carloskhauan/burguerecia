@@ -6,14 +6,15 @@ img, svg { max-width: 100%; }
 .app-shell { min-height: 100vh; background: #f8f9fa; color: #2d3436; }
 .topbar { position: fixed; inset: 0 0 auto; height: 80px; z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: blur(16px); border-bottom: 1px solid #f0f1f2; }
 .topbar-inner, .hero, .category-rail, .menu-section, .promo, .footer-inner { max-width: 1280px; margin-inline: auto; }
-.topbar-inner { height: 100%; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
-.brand { display: flex; align-items: center; gap: 10px; color: #25282a; text-decoration: none; font-weight: 800; font-size: 22px; }
+.topbar-inner { height: 100%; padding: 0 24px; display: grid; grid-template-columns: auto minmax(300px, 1fr) auto; align-items: center; gap: 24px; }
+.brand { display: flex; flex: 0 0 auto; align-items: center; gap: 10px; color: #25282a; text-decoration: none; font-weight: 800; font-size: 22px; white-space: nowrap; }
+.brand > span:last-child { white-space: nowrap; }
 .brand b, h1 em { color: #d4af37; font-style: normal; }
 .brand-mark { display: block; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid #d4af37; }
-.desktop-nav { display: flex; align-items: center; gap: 28px; flex: 1 1 auto; justify-content: center; white-space: nowrap; }
+.desktop-nav { display: flex; align-items: center; gap: 24px; flex: 1 1 auto; justify-content: center; white-space: nowrap; min-width: 0; }
 .desktop-nav a { color: #777; text-decoration: none; text-transform: uppercase; letter-spacing: .12em; font-size: 13px; font-weight: 700; }
 .desktop-nav a.active { color: #d4af37; }
-.header-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; flex: 0 1 auto; min-width: 0; }
+.header-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; flex: 0 0 auto; min-width: 0; white-space: nowrap; }
 .search { width: 260px; position: relative; }
 .search svg { position: absolute; left: 14px; top: 10px; width: 20px; fill: none; stroke: #999; stroke-width: 1.8; }
 .search input { width: 100%; border: 0; border-radius: 999px; background: #f0f1f2; padding: 11px 16px 11px 43px; outline: none; }
@@ -251,24 +252,25 @@ footer { background: white; border-top: 1px solid #eee; }
 .status-action.active.paid { background: #dcfce7; border-color: #86efac; color: #166534; }
 .orders-empty { text-align: center; color: #777; background: white; border-radius: 18px; padding: 48px; }
 @media (max-width: 1180px) {
+  .topbar-inner { grid-template-columns: auto minmax(260px, 1fr) auto; gap: 12px; }
+  .search { display: none; }
   .desktop-nav { gap: 22px; }
-  .search { width: 210px; }
-  .topbar-inner { gap: 14px; }
   .header-actions { gap: 8px; }
   .account-actions { gap: 5px; }
   .points-button, .admin-button, .auth-button { padding-inline: 10px; }
   .product-grid { gap: 18px; }
 }
 @media (min-width: 981px) and (max-width: 1350px) {
-  .topbar-inner { gap: 16px; }
-  .desktop-nav { gap: 18px; }
+  .topbar-inner { gap: 14px; grid-template-columns: auto minmax(260px, 1fr) auto; }
+  .desktop-nav { gap: 14px; }
   .desktop-nav a { font-size: 12px; letter-spacing: .08em; }
-  .search { width: 190px; }
+  .search { width: 170px; }
   .account-actions { gap: 5px; }
   .points-button, .admin-button, .auth-button { padding: 9px 10px; font-size: 12px; }
 }
 @media (max-width: 980px) {
   .desktop-nav, .search { display: none; }
+  .topbar-inner { display: flex; justify-content: space-between; }
   .product-grid { grid-template-columns: repeat(2, 1fr); }
   .hero { align-items: start; flex-direction: column; }
   .auth-button { font-size: 0; width: 40px; height: 40px; overflow: hidden; }
@@ -346,6 +348,7 @@ footer { background: white; border-top: 1px solid #eee; }
   .brand { gap: 6px; font-size: 15px; }
   .brand-mark { width: 32px; height: 32px; }
   .header-actions { min-width: 0; }
+  .topbar-inner { display: flex; justify-content: space-between; }
   .guest-auth-actions { gap: 3px; }
   .login-button, .signup-button { padding: 7px 8px; font-size: 11px; }
   .account-actions { gap: 3px; }
